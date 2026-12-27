@@ -51,7 +51,10 @@ Use type hints on every Python function. Use `snake_case` in Python and `camelCa
 
 Get the current player from a validated server session. For live messages, check the session and any ban again for each message, not only when the connection opens. If a session expires during a match, it still works for that match only. Apply the same permissions and game rules to HTTP and WebSocket actions. Domain functions raise the errors from `models/errors.py`, and `web.py` turns them into safe responses. Do not catch errors in every view. FastAPI's normal validation error repeats what the user typed, so `web.py` must remove those values; they could be a password or a code.
 
-These handlers do not work for errors inside a WebSocket connection. There, one shared message handler catches the error, sends a safe reply, and keeps the connection open, so a refused move does not remove the player from the match.
+These handlers do not work for errors inside a WebSocket connection. There, one shared message handler catches the error and sends a safe reply. What happens next depends on the problem:
+
+- **Refused action or unexpected error:** keep the connection open, so one wrong move does not remove the player from the match.
+- **Session that has ended:** close the connection, for example after a sign-out, a ban, or a session that expired outside a match. Do this right away, not at the next message. Otherwise a connection that only listens would still get live updates. If the session expired during a match, close the connection when that match ends.
 
 Do not call slow or blocking code inside `async def`, because it stops every other match while it waits.
 

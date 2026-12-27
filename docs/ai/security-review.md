@@ -21,7 +21,7 @@ Compare the change with [project context](../project-context.md), the [backend r
 | Hidden cards | Can any response, live message, error, or log show another player's cards or the deck? |
 | Permissions | Does the server check who the caller is, and what they may do, for every action? Can changing an ID in a request reach another player's data? |
 | Sign-up | Is there one account for each Gmail inbox, confirmed before playing? Does the server check Turnstile? |
-| Sign-in and sessions | Do sessions end when they should? Are cookies Secure, HttpOnly, and SameSite? Does the database store only a hash of the session identifier? Is the session checked for every live message? Do automatic messages keep a session active when they should not? |
+| Sign-in and sessions | Do sessions end when they should? Are cookies Secure, HttpOnly, and SameSite? Does the database store only a hash of the session identifier? Is the session checked for every live message? Does the live connection close right away after a sign-out, a ban, or an expiry outside a match? Do automatic messages keep a session active when they should not? |
 | Passwords and codes | Are passwords stored only as Argon2id hashes? Are codes random, short-lived, and used once? Are tries limited without locking the account, also when many guesses arrive at once? Can a step such as 2FA be skipped by calling the API directly? |
 | Account changes | Are the current password and a code required? Are other devices signed out and a notice sent? Does the 7-day block after a reset work? Are administrator resets possible only on the server? |
 | Private information | Does a message or a response time show whether an email has an account? Does any log contain a password, token, or code? |
