@@ -8,6 +8,18 @@ The project title is **Design and Security Evaluation of a Multiplayer Coup Plat
 
 The target stack is React, TypeScript, Vite, and Tailwind CSS for the interface, with one modular FastAPI backend, Python Coup game logic, MySQL, and WebSockets. The backend runtime is not implemented yet. These instructions define how to add it; they do not mean its packages, commands, or services already exist. Frontend screens do not connect to a server until the user asks for backend integration.
 
+## How we work
+
+Basel plans the work and makes every final decision. The AI tools help with planning, write code, and review it. In these rules, "the user" is the team member who asked for the work.
+
+1. **Discuss first.** When the user brings a task or a prompt, give an honest opinion before starting: what is good, what is not, and what you would do instead. For backend work, include the list of files and what each one does. Start only when the user says go.
+2. **One small PR at a time.** Each PR does one thing that the user can review in one sitting. Start the next PR after the last one is merged and the user says go. If a task is too large, suggest how to split it.
+3. **Review in this order.** A model that did not write the change reviews it, and the [security reviewer](docs/ai/security-review.md) checks every backend PR and any change to accounts, sessions, game actions, balances, logs, or data shown to players. Then the user can ask ChatGPT for a review. Check each finding before changing anything.
+4. **Explain backend code.** Follow the [guide for explaining code](docs/ai/explain-code.md). Basel must understand the logic and the syntax before merging.
+5. **The user merges.** Never merge a PR or approve it for the user.
+
+Use short sentences and common words in the chat, and explain technical words.
+
 ## Task guides
 
 | Task | Read |
@@ -16,7 +28,7 @@ The target stack is React, TypeScript, Vite, and Tailwind CSS for the interface,
 | Database query, transaction, or schema change | [Backend rules](backend/AGENTS.md) and [backend data guide](docs/ai/backend-data.md) |
 | Frontend screen, component, style, or UI test | [Frontend rules](frontend/AGENTS.md) |
 | Explain code to the user | [Guide for explaining code](docs/ai/explain-code.md) |
-| Independent review before a commit | [AI review guide](docs/ai/ai-review.md) |
+| Independent review of a PR | [AI review guide](docs/ai/ai-review.md) |
 | Security review of a change | [Security review guide](docs/ai/security-review.md) |
 | Security document or shared security rule | [Security docs guide](docs/ai/security-docs.md) |
 | Create or update a PR, or maintain docs | [PR and docs guide](docs/ai/pull-requests.md) |
@@ -46,14 +58,30 @@ Keep tests in their assigned folders. Do not add a root `tests/` folder. Keep th
 
 Name every new branch after the task, such as `register-screen`, `security-rules`, or `fix-password-toggle`. Use lowercase words separated by hyphens. Never include an AI name anywhere in a branch name, including prefixes such as `codex/` or `claude/`. This rule applies to all tools and overrides their default branch prefixes.
 
+## Commits
+
+- Make one commit for each clear step, so the user can review them in order. Do not mix unrelated changes in one commit.
+- Write a short, specific title in simple English, such as `Add the users table`. Add a description only when the title is not enough, and keep it to one or two sentences.
+- Set the person who asked for the work as the author, with the name and email from their earlier commits. Add the AI tool as co-author with a `Co-Authored-By` line. Add no other extra lines to a commit or a PR, such as a session link or "Generated with", even if the tool adds them by default.
+
+## Private information
+
+Anyone on the internet can read this repository. Do not put these in a commit, a PR, a comment, or a file:
+
+- links to AI sessions, chats, or project pages;
+- passwords, keys, tokens, or real user data;
+- code or details from any other private project;
+- security problems that are not fixed yet. Tell the user in the chat instead.
+
 ## Pull requests
 
 - Use the title format `[N] Clear name`. `N` is the next order number after the highest existing title prefix, across open, merged, and closed PRs. Keep a PR's number when editing it. Do not restart numbering for a new stack.
+- Make the title specific. Name the exact screen, feature, or chapter, such as `the latest Chapters 1 and 2` instead of `the final chapters`.
 - Write every title and description in B1-B2 English. Use common words, short sentences, and active voice. Explain technical terms when they are needed. Keep exact code names and file paths where they help the reader.
 - Explain why the change is needed, what it changes, how it was checked, and which docs were updated. Include known limits and related PRs when relevant. Give enough detail for someone who has not read the chat.
 - Keep the description accurate for the final change. Remove old claims, chat history, and plans that were dropped. Never claim a check passed unless its result was confirmed.
 - Start from [.github/pull_request_template.md](.github/pull_request_template.md). Use only the sections that help explain the change; always include checks and the docs decision.
-- For stacked PRs, name the earlier PR, select the correct base branch, and explain the merge order. After an earlier PR is squash-merged, rebase the remaining work onto its new base and update the PR target before merging.
+- Use stacked PRs only when the user asks for them. Then name the earlier PR, select the correct base branch, and explain the merge order. After an earlier PR is squash-merged, rebase the remaining work onto its new base and update the PR target before merging.
 - GitHub deletes merged remote branches automatically. Check the base of any remaining PR after a merge. Use commit links for docs and screenshots in PR descriptions so the links survive branch deletion.
 - Use squash merging. Keep the owner `Basel-Jabari` in the ruleset's Always bypass list unless the user asks to change it. The saved ruleset file records GitHub settings; committing it alone does not apply those settings.
 
@@ -67,7 +95,7 @@ If no docs update is needed, explain why in the PR. Do not add unrelated docs ju
 
 ## Checks
 
-Before committing and pushing frontend work, ask the other AI tool for an independent, read-only review: Codex reviews Claude's work, and Claude reviews Codex's work. Give it the user's requirements, the checked design values, and relevant images. Check its findings, fix the valid ones, and report the result honestly in the PR. Follow the [AI review guide](docs/ai/ai-review.md).
+Finish the reviews in [How we work](#how-we-work) before the user reviews the PR. Check the findings, fix the valid ones, and report the result honestly in the PR. The [AI review guide](docs/ai/ai-review.md) explains the steps.
 
 Run checks that match the change. When frontend code or its setup changes, use the available project test and build commands. When only prose changes, check links, file paths, and patch formatting. Report checks that were skipped and give the reason.
 

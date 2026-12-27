@@ -16,7 +16,7 @@ Open this repository's `coup-game` folder in the coding tool. In a plain ChatGPT
 | `coup-backend-data` | Queries, transactions, models, and migrations. |
 | `coup-frontend-feature` | Frontend file placement, design matching, and frontend checks. |
 | `coup-explain-code` | A simple explanation of the code for the user, with its syntax. |
-| `coup-ai-review` | A read-only review by the other AI tool. |
+| `coup-ai-review` | A read-only review by a model that did not write the change. |
 | `coup-security-docs` | Security documents, their PDFs and references, and shared security rules. |
 | `coup-pull-request` | Numbered PR titles, clear descriptions, checks, and docs. |
 
@@ -30,7 +30,7 @@ An agent is a separate AI helper with its own instructions and a limited set of 
 
 ## Independent reviews
 
-Codex and Claude Code review each other's work before frontend commits. `scripts/ai-review.mjs` gives the reviewer read-only access, sends the current changes and notes, and saves the answer under the ignored `.review/` folder. Both tools must be installed and signed in on this PC. See the [AI review guide](ai-review.md).
+Every PR is reviewed by a model that did not write it. On the user's PC, Codex and Claude Code review each other's work: `scripts/ai-review.mjs` gives the reviewer read-only access, sends the current changes and notes, and saves the answer under the ignored `.review/` folder. Both tools must be installed and signed in on this PC. See the [AI review guide](ai-review.md).
 
 ## Official references
 
