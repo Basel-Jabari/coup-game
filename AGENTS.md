@@ -17,6 +17,7 @@ The target stack is React, TypeScript, Vite, and Tailwind CSS for the interface,
 | Frontend screen, component, style, or UI test | [Frontend rules](frontend/AGENTS.md) |
 | Explain code to the user | [Guide for explaining code](docs/ai/explain-code.md) |
 | Independent review before a commit | [AI review guide](docs/ai/ai-review.md) |
+| Security review of a change | [Security review guide](docs/ai/security-review.md) |
 | Security document or shared security rule | [Security docs guide](docs/ai/security-docs.md) |
 | Create or update a PR, or maintain docs | [PR and docs guide](docs/ai/pull-requests.md) |
 | Understand the AI file setup | [Tool setup](docs/ai/tool-setup.md) |

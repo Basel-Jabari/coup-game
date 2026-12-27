@@ -24,6 +24,10 @@ Codex entry files are under `.agents/skills/<name>/SKILL.md`. Claude Code entry 
 
 Edit procedures in `docs/ai/`. If a skill name or description changes, update both entry files. Keep the shared rules in `AGENTS.md`, with folder rules in `backend/AGENTS.md` and `frontend/AGENTS.md`. Reopen the repository session if a newly added skill does not appear. The current session's skill list may still reflect the files available when it started.
 
+## Security reviewer
+
+An agent is a separate AI helper with its own instructions and a limited set of tools. This project has one: `security-reviewer`, in `.claude/agents/security-reviewer.md`. It can read and search files, but it cannot edit them or run commands. Claude Code uses it directly. Other tools follow the same [security review guide](security-review.md) in a new session.
+
 ## Independent reviews
 
 Codex and Claude Code review each other's work before frontend commits. `scripts/ai-review.mjs` gives the reviewer read-only access, sends the current changes and notes, and saves the answer under the ignored `.review/` folder. Both tools must be installed and signed in on this PC. See the [AI review guide](ai-review.md).
@@ -34,3 +38,4 @@ Codex and Claude Code review each other's work before frontend commits. `scripts
 - [OpenAI: local skill locations](https://learn.chatgpt.com/docs/build-skills).
 - [Claude Code: shared instructions and imports](https://code.claude.com/docs/en/memory).
 - [Claude Code: skill locations](https://code.claude.com/docs/en/skills).
+- [Claude Code: agents](https://code.claude.com/docs/en/sub-agents).
