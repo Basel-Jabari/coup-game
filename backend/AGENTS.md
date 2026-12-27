@@ -56,7 +56,7 @@ These handlers do not work for errors inside a WebSocket connection. There, one 
 - **Refused action or unexpected error:** keep the connection open, so one wrong move does not remove the player from the match.
 - **Session that has ended:** close the connection, for example after a sign-out, a ban, or a session that expired outside a match. Do this right away, not at the next message. Otherwise a connection that only listens would still get live updates. If the session expired during a match, close the connection when that match ends.
 
-Do not call slow or blocking code inside `async def`, because it stops every other match while it waits.
+Do not run blocking code directly inside `async def`, because it stops every other match while it runs. Use `await` with async clients, or move blocking work, such as Argon2id hashing, to a worker thread.
 
 The server owns game results, prices, inventory, balances, and rewards. Return only the game information the current player may see. A full internal game state must never become a public response by default.
 
