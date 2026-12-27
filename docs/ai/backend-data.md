@@ -10,6 +10,40 @@ Use this guide when adding or changing a query, transaction, table, index, or mi
 - Bind query values as parameters. Choose dynamic column or sort names from a fixed list in code. Batch related reads instead of making one query for every row.
 - Add constraints and indexes that support the actual access pattern. Use unique constraints for actions that must only happen once.
 
+## Write SQL in one style
+
+Black does not change text inside quotes, so it cannot check SQL. The writer and the reviewer check this style. The example uses SQLAlchemy; keep the same layout if the project chooses another library.
+
+```python
+rows = db.execute(
+    text('''
+        SELECT
+            p.player_id,
+            p.username,
+            COUNT(mp.match_id) AS win_count
+        FROM players p
+        JOIN match_players mp USING (player_id)
+        WHERE p.is_active = 1
+            AND mp.final_place = 1
+        GROUP BY p.player_id, p.username
+        HAVING COUNT(mp.match_id) >= :min_wins
+        ORDER BY win_count DESC
+        LIMIT :limit
+    '''),
+    {'min_wins': min_wins, 'limit': limit},
+)
+```
+
+- **Quotes:** use `'''` for a query with more than one line. Start the SQL on the next line, 4 spaces deeper than the line that opens the quotes. Put the closing quotes on their own line. A short query can stay on one line in single quotes. Use double quotes only when the SQL itself contains single quotes.
+- **Keywords:** write SQL words in capital letters, including `AS` and `IN`. Write table and column names in `snake_case`. Do not end a query with a semicolon.
+- **Lines:** start each main part, such as `SELECT`, `FROM`, `JOIN`, `WHERE`, `GROUP BY`, `ORDER BY`, and `LIMIT`, on a new line. With three or more columns, put each one on its own line, with the comma at the end.
+- **Conditions:** put each `AND` or `OR` at the start of a new line, 4 spaces deeper than `WHERE`.
+- **Joins:** write `JOIN`, not `INNER JOIN`, with its condition on the same line. Use `USING (player_id)` when both columns have the same name, and `ON` when they do not.
+- **Short names:** give a table a short name without `AS`, such as `players p`. Use `AS` to rename a column.
+- **Values:** use named parameters, such as `:player_id`. Never put a value into SQL with an f-string, `%`, or `.format()`, because this allows SQL injection. For a list, use `IN :player_ids` with `bindparam('player_ids', expanding=True)`.
+- **Names to avoid:** MySQL reserves words such as `match` and `rank`. Use names such as `matches` and `final_place`.
+- **Queries in loops:** do not run one query for each row. Read all the rows with one query.
+
 ## Keep writes complete
 
 1. Find the domain function that owns the full action. The shared database setup opens one transaction for it, and saves everything or nothing.
