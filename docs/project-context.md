@@ -98,17 +98,14 @@ Nobody changes data directly in the database, not even Basel or Noor. Every chan
 - **Basel and Noor** use a read-only account, so MySQL refuses every write. It cannot read password hashes, session hashes, codes, 2FA secrets, or match audits.
 - **Migrations** run with a separate account that is used for nothing else.
 
-When data must change and the API cannot do it yet:
+When we need to read or change data and the API cannot do it yet, add an API endpoint for it:
 
-- **The change will be needed again:** add a permanent administrator action to the API, with permission checks and a record of each use.
-- **The change is needed only once:** add a temporary API endpoint in its own branch and PR, and never merge it:
-  1. Start the branch from the latest `main`. Allow only administrators to use the endpoint, and record each use. Do not change any table in this branch, because `main` must still work with the database afterwards.
-  2. Finish the same reviews as for any other PR.
-  3. Wait until no match is running, because a restart ends every match. Turn off the Cloudflare tunnel, so nobody can reach the website from the internet, and back up the database.
-  4. Deploy the branch, use the endpoint once, and check the result.
-  5. Deploy `main` again right away, so the endpoint is gone, and turn the tunnel on. Then write the result in the PR and close it without merging.
+1. Build the endpoint in a normal PR. Only administrators can use it, and the server records each use.
+2. Add unit and integration tests, including one that shows that a player is refused.
+3. Both Basel and Noor must accept the PR. The one who did not open it approves it on GitHub, and then Basel merges it.
+4. If the endpoint is no longer needed, delete it in another PR.
 
-Never put a real name or email in the branch or the PR, because the repository is public. Use the ID of the account.
+Never put a real name or email in the code or the PR, because the repository is public. Use the ID of the account.
 
 Giving Gems on the website needs one administrator, and the server records each gift.
 
