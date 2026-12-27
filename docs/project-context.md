@@ -92,12 +92,16 @@ The server refuses invalid actions. Limits cover requests, messages, connections
 
 ### Direct access to the database
 
-These rules are for people who open the database outside the website and its API. Set them up in the PR that adds MySQL.
+Nobody changes data directly in the database, not even Basel or Noor. Every change goes through the API or a migration. Set up these accounts in the PR that adds MySQL.
 
 - **The website** has its own MySQL account, with only the permissions it needs.
-- **Basel and Noor** use a read-only account. It cannot read password hashes, session hashes, codes, 2FA secrets, or match audits.
-- **A change by hand,** in any table, is written as a file in a PR. The other person must approve it. Then it runs once, with a separate account that is used only for approved changes and migrations. Basel does not use the GitHub bypass for these PRs.
-- **The file has no real user data,** because the repository is public. Use the ID of the account instead of a name or an email.
+- **Basel and Noor** use a read-only account, so MySQL refuses every write. It cannot read password hashes, session hashes, codes, 2FA secrets, or match audits.
+- **Migrations** run with a separate account that is used for nothing else.
+
+When data must change and the API cannot do it yet:
+
+- **The change will be needed again:** add a permanent administrator action to the API, with permission checks and a record of each use.
+- **The change is needed only once:** write it as a migration in a normal PR. Do not add a temporary API endpoint, because a forgotten one stays open to attackers. Use the ID of the account, never a name or an email, because the repository is public.
 
 Giving Gems on the website needs one administrator, and the server records each gift.
 
