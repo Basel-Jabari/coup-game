@@ -14,7 +14,7 @@ Basel plans the work and makes every final decision. The AI tools help with plan
 
 1. **Discuss first.** When the user brings a task or a prompt, give an honest opinion before starting: what is good, what is not, and what you would do instead. For backend work, include the list of files and what each one does. Start only when the user says go.
 2. **One small PR at a time.** Each PR does one thing that the user can review in one sitting. Start the next PR after the last one is merged and the user says go. If a task is too large, suggest how to split it.
-3. **Review in this order.** A model that did not write the change reviews it: Codex (ChatGPT) reviews Claude's work, and Claude reviews Codex's work. The tool that wrote the change asks for this review itself. The [security reviewer](docs/ai/security-review.md) checks every backend PR and any change to accounts, sessions, game actions, balances, logs, or data shown to players. Check each finding before changing anything.
+3. **Review in this order.** First, the tool that wrote the change checks its own work with the [self-review guide](docs/ai/self-review.md) and fixes what it finds. Then a model that did not write the change reviews it: Codex (ChatGPT) reviews Claude's work, and Claude reviews Codex's work. The tool that wrote the change asks for this review itself. The [security reviewer](docs/ai/security-review.md) checks every backend PR and any change to accounts, sessions, game actions, balances, logs, or data shown to players. Check each finding before changing anything.
 4. **Explain backend code.** Follow the [guide for explaining code](docs/ai/explain-code.md). Basel must understand the logic and the syntax before merging.
 5. **The user merges.** Never merge a PR or approve it for the user.
 
@@ -28,13 +28,14 @@ Use short sentences and common words in the chat, and explain technical words.
 | Database query, transaction, or schema change | [Backend rules](backend/AGENTS.md) and [backend data guide](docs/ai/backend-data.md) |
 | Frontend screen, component, style, or UI test | [Frontend rules](frontend/AGENTS.md) |
 | Explain code to the user | [Guide for explaining code](docs/ai/explain-code.md) |
+| Check your own work before a review | [Self-review guide](docs/ai/self-review.md) |
 | Independent review of a PR | [AI review guide](docs/ai/ai-review.md) |
 | Security review of a change | [Security review guide](docs/ai/security-review.md) |
 | Security document or shared security rule | [Security docs guide](docs/ai/security-docs.md) |
 | Create or update a PR, or maintain docs | [PR and docs guide](docs/ai/pull-requests.md) |
 | Understand the AI file setup | [Tool setup](docs/ai/tool-setup.md) |
 
-The matching skills are `coup-backend-feature`, `coup-backend-data`, `coup-frontend-feature`, `coup-explain-code`, `coup-ai-review`, `coup-security-docs`, and `coup-pull-request`. Their entry files are under `.agents/skills/` for Codex and `.claude/skills/` for Claude. Both point to the same guides above. Read the guide directly if the current tool cannot load skills.
+The matching skills are `coup-backend-feature`, `coup-backend-data`, `coup-frontend-feature`, `coup-explain-code`, `coup-self-review`, `coup-ai-review`, `coup-security-docs`, and `coup-pull-request`. Their entry files are under `.agents/skills/` for Codex and `.claude/skills/` for Claude. Both point to the same guides above. Read the guide directly if the current tool cannot load skills.
 
 ## Project layout
 
