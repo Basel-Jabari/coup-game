@@ -4,7 +4,7 @@ These are the shared rules for Codex and Claude Code in this repository. Keep on
 
 ## Project direction
 
-The project title is **Design and Security Evaluation of a Multiplayer Coup Platform**. Build a website for Coup only, with no plans for other games or a shared multi-game platform. Follow the agreed scope and rules in [project context](docs/project-context.md), including email codes entered on the website, test Gems, admin-only match audit logs, and player disconnections.
+The project title is **Design and Security Evaluation of a Multiplayer Coup Platform**. Build a website for Coup only, with no plans for other games or a shared multi-game platform. Follow the agreed scope and rules in [project context](docs/project-context.md), including two-step verification with an authenticator app, email codes entered on the website, test Gems, match audits that stay locked until the match ends, and player disconnections.
 
 The target stack is React, TypeScript, Vite, and Tailwind CSS for the interface, with one modular FastAPI backend, Python Coup game logic, MySQL, and WebSockets. The backend runtime is not implemented yet. These instructions define how to add it; they do not mean its packages, commands, or services already exist. Frontend screens do not connect to a server until the user asks for backend integration.
 

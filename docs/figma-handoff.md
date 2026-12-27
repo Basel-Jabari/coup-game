@@ -29,4 +29,4 @@ You do not need to list every color, spacing value, or font size when the file s
 
 A screen can be built before the backend exists. Connecting it later needs agreed API endpoints, request and response formats, session behavior, WebSocket messages, and server errors. Those agreements belong in `integration/contracts/`, with sample data in `integration/mocks/`.
 
-Follow [project context](project-context.md) for account and match flows. Email flows use codes entered on the website. A disconnected player leaves the match and can join a new one after returning; restoring a saved match is optional.
+Follow [project context](project-context.md) for account and match flows. New account screens need designs for entering an email code, an authenticator app code, and a backup code. A disconnected player leaves the match and cannot rejoin it, but can join a new one.

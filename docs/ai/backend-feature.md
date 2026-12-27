@@ -27,7 +27,7 @@ Use this guide for a FastAPI endpoint, a room/game message, or a backend use cas
 - Reuse services for WebSocket actions. Define what is public, what is visible only to one player, and how stale or repeated messages are handled.
 - If data is involved, follow the [data guide](backend-data.md). Keep a complete action atomic so a failed step does not leave half the update saved.
 - For an external call, use a dedicated client with typed inputs/outputs, an explicit timeout, and safe error mapping. Retry only when repeating the call is safe. Provide an explicit test replacement through the project's dependency setup.
-- Log meaningful actions and failures without passwords, session tokens, or verification codes. Hidden cards belong only in the administrator-restricted match audit logs, together with the fields defined in [project context](../project-context.md). Exclude hidden cards from public feeds and general operational logs.
+- Log meaningful actions and failures without passwords, session tokens, or email, app, or backup codes. The match audit is the only log that may contain hidden cards, and it stays locked until the match ends. [Project context](../project-context.md) lists each log, its fields, and who can read it.
 
 ## Verify and document
 

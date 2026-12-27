@@ -2,7 +2,7 @@
 
 These rules apply to `backend/` and extend the [repository rules](../AGENTS.md). Read the relevant [feature guide](../docs/ai/backend-feature.md) or [data guide](../docs/ai/backend-data.md) for task steps.
 
-Follow the agreed Coup-only scope and security policies in [project context](../docs/project-context.md). Email flows use codes entered on the website. Real-money purchases and payment processing are outside the scope.
+Follow the agreed Coup-only scope and security policies in [project context](../docs/project-context.md). Two-step verification uses an authenticator app. Email flows use codes entered on the website. Real-money purchases and payment processing are outside the scope.
 
 ## File organization
 
@@ -47,7 +47,7 @@ Get the current player from a validated server session. Apply the same permissio
 
 The server owns game results, prices, inventory, balances, and rewards. Return only the game information the current player may see. A full internal game state must never become a public response by default.
 
-Admin-only match audit logs include time, user and match IDs, action, result, reason, and current cards, including hidden cards. Record eliminated players with that status and an empty active hand. Keep hidden cards out of public feeds and general operational logs. Log successful and failed sign-ins, but never passwords, session tokens, or verification codes. Follow the remaining email-code, automatic request-limit, and disconnection rules in [project context](../docs/project-context.md).
+A match audit records every event with the current cards, including hidden ones. Keep it locked until the match ends, even for administrators, and record each time one is opened. Keep hidden cards out of the match history and the technical log. Record successful and failed sign-ins, but never passwords, session tokens, or email, app, or backup codes. The fields, limits, and match-ending rules are in [project context](../docs/project-context.md).
 
 ## Data and tests
 
