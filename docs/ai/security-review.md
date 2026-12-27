@@ -6,7 +6,7 @@ Use it for every backend PR, and for any change to accounts, sessions, game acti
 
 ## Run it
 
-1. Save the change to a file that Git ignores: create the `.review/` folder and run `git diff origin/main...HEAD > .review/security.diff`. Commit the work first, because this command shows only commits.
+1. Save the change to a file that Git ignores: create the `.review/` folder and run `git diff origin/main...HEAD > .review/security.diff`. Commit the work first, because this command shows only commits. For a stacked PR, use its base branch instead of `origin/main`.
 2. In Claude Code, ask for the `security-reviewer` agent and give it that file and a short note on what the change should do. It runs on Sonnet, so if Sonnet wrote the code, choose another model. In another tool, start a new session and ask it to follow this guide without editing files.
 3. Check each finding in the real code. Fix the real ones and add a test that fails without the fix.
 4. Run the review again only if a critical or major problem was fixed.
@@ -22,7 +22,7 @@ Compare the change with [project context](../project-context.md), the [backend r
 | Permissions | Does the server check who the caller is, and what they may do, for every action? Can changing an ID in a request reach another player's data? |
 | Sign-up | Is there one account for each Gmail inbox, confirmed before playing? Does the server check Turnstile? |
 | Sign-in and sessions | Do sessions end when they should? Are cookies Secure, HttpOnly, and SameSite? Does the database store only a hash of the session identifier? Is the session checked for every live message? Does the live connection close right away after a sign-out, a ban, or an expiry outside a match? Do automatic messages keep a session active when they should not? |
-| Passwords and codes | Are passwords stored only as Argon2id hashes? Are email codes random, short-lived, used once, and tied to one account and one purpose? Are tries limited without locking the account? Does the limit hold when many guesses arrive at once, and is the count still saved when a try fails? Can a step such as 2FA be skipped by calling the API directly? |
+| Passwords and codes | Are passwords stored only as Argon2id hashes? Are email codes random, short-lived, used once, and tied to one account and one purpose? Does the database store only hashes of backup codes? If two requests use the same code at the same time, does only one succeed? Are tries limited without locking the account? Does the limit hold when many guesses arrive at once, and is the count still saved when a try fails? Can a step such as 2FA be skipped by calling the API directly? |
 | 2FA and a lost phone | Do administrators always need 2FA? Does a backup code work only once and only together with an email code, and does the server then replace it? After signing in with it, must the player turn 2FA off, connect a new app, or enter an app code before playing or using the shop? With 2FA on, does a forgotten password also need an app code or a backup code? |
 | Account changes | Are the current password and a code required? Are other devices signed out and a notice sent? Does the 7-day block after a reset work? Are administrator resets possible only on the server? |
 | Private information | Does a message or a response time show whether an email has an account? Does any log contain a password, token, or code? |
