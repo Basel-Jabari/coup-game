@@ -92,7 +92,7 @@ The server refuses invalid actions. Limits cover requests, messages, connections
 
 ### Direct access to the database
 
-Nobody changes data directly in the database, not even Basel or Noor. Every change goes through the API or a migration. Set up these accounts in the PR that adds MySQL.
+Nobody changes data directly in the database, not even Basel or Noor. Every change to the data goes through the API. Changes to the tables go through a migration. Set up these accounts in the PR that adds MySQL.
 
 - **The website** has its own MySQL account, with only the permissions it needs.
 - **Basel and Noor** use a read-only account, so MySQL refuses every write. It cannot read password hashes, session hashes, codes, 2FA secrets, or match audits.
@@ -101,7 +101,14 @@ Nobody changes data directly in the database, not even Basel or Noor. Every chan
 When data must change and the API cannot do it yet:
 
 - **The change will be needed again:** add a permanent administrator action to the API, with permission checks and a record of each use.
-- **The change is needed only once:** write it as a migration in a normal PR. Do not add a temporary API endpoint, because a forgotten one stays open to attackers. Use the ID of the account, never a name or an email, because the repository is public.
+- **The change is needed only once:** add a temporary API endpoint in its own branch and PR, and never merge it:
+  1. Start the branch from the latest `main`. Allow only administrators to use the endpoint, and record each use. Do not change any table in this branch, because `main` must still work with the database afterwards.
+  2. Finish the same reviews as for any other PR.
+  3. Wait until no match is running, because a restart ends every match. Turn off the Cloudflare tunnel, so nobody can reach the website from the internet, and back up the database.
+  4. Deploy the branch, use the endpoint once, and check the result.
+  5. Deploy `main` again right away, so the endpoint is gone, and turn the tunnel on. Then write the result in the PR and close it without merging.
+
+Never put a real name or email in the branch or the PR, because the repository is public. Use the ID of the account.
 
 Giving Gems on the website needs one administrator, and the server records each gift.
 
