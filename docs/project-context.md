@@ -92,7 +92,7 @@ The server refuses invalid actions. Limits cover requests, messages, connections
 
 ### Direct access to the database
 
-Nobody changes data directly in the database, not even Basel or Noor. Every change to the data goes through the API. Changes to the tables go through a migration. Set up these accounts in the PR that adds MySQL.
+Nobody changes data directly in the database, not even Basel or Noor. Every change to the data goes through the API. Changes to the tables go through a migration. The only exception is resetting an administrator's password or 2FA: a command on the server does it, never a hand-written query. Set up these accounts in the PR that adds MySQL.
 
 - **The website** has its own MySQL account, with only the permissions it needs.
 - **Basel and Noor** use a read-only account, so MySQL refuses every write. It cannot read password hashes, session hashes, codes, 2FA secrets, or match audits.
