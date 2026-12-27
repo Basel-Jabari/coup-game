@@ -94,7 +94,7 @@ Known limit: logs stay on the same laptop as the website, and the project team c
 
 ## Boundaries to keep
 
-The server checks permissions, actions, stored prices, ownership, balances, match results, and rewards. It sends each player only the information that player may see. The Coup game logic confirms results, and the Coup reward service applies the agreed Gold amounts once per player per match. Use transactions and unique operation records to prevent partial updates, repeated effects, and double spending.
+The server checks permissions, actions, stored prices, ownership, balances, match results, and rewards. It sends each player only the information that player may see. The Coup game logic confirms results, and the reward code applies the agreed Gold amounts once per player per match. Use transactions and unique operation records to prevent partial updates, repeated effects, and double spending.
 
 Players choose an action by clicking or tapping another player, the shared coins, or the deck. Animations show who acted, who was affected, and the result. The frontend shows clear turn information, available actions, loading and waiting states, validation feedback, and connection problems. Disabled buttons help the user, but the server enforces the rules.
 

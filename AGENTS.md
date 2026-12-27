@@ -26,7 +26,7 @@ The matching skills are `coup-backend-feature`, `coup-backend-data`, `coup-front
 
 - `frontend/`: browser interface, styles, and images. Read [frontend/AGENTS.md](frontend/AGENTS.md) before changing frontend files.
 - `frontend/tests/`: frontend tests.
-- `backend/app/`: backend application code. Read [backend/AGENTS.md](backend/AGENTS.md) before changing backend files.
+- `backend/src/`: backend application code. Read [backend/AGENTS.md](backend/AGENTS.md) before changing backend files.
 - `backend/tests/`: backend tests.
 - `integration/contracts/`: agreed API and message formats. Mark proposed formats as proposals.
 - `integration/mocks/`: sample data for development and tests.
@@ -36,7 +36,7 @@ The matching skills are `coup-backend-feature`, `coup-backend-data`, `coup-front
 - `scripts/`: shared developer tools, such as the AI review command.
 - `.github/`: PR templates, CI, and saved repository rules.
 
-Use one feature module for each backend area. Keep HTTP routes, request/response models, business rules, database code, and external clients in their assigned files. Add files when the feature needs them; keep the pure Coup game logic separate from web and database code.
+In the backend, keep endpoints, project logic, request/response models, and external clients in their assigned folders. Add files when the feature needs them; keep the pure Coup game logic separate from web and database code.
 
 Keep tests in their assigned folders. Do not add a root `tests/` folder. Keep the root for shared tools, configuration, and entry files. Do not add README files unless the user asks for them.
 
