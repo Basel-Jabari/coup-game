@@ -47,13 +47,13 @@ Docker runs the application and MySQL on the team's laptop. Public demonstration
 
 **Sign-in.** Users sign in with their email and password. With 2FA on, they also enter a code from the authenticator app. At sign-in, an email code is needed only together with a backup code.
 
-**Backup code.** A player who turns on 2FA gets one backup code for a lost phone. It replaces the app code once, only together with an email code, and the server then gives a new one. After signing in this way, the player must choose before playing or using the shop: turn 2FA off, connect a new app, or keep the old app by entering one app code.
+**Backup code.** A player who turns on 2FA gets one backup code for a lost phone. It replaces the app code once, only together with an email code, and the server then gives a new one. After signing in this way, the player must choose before playing or using the shop: turn 2FA off, connect a new app, or keep the old app by entering one app code. The first two need no code from the lost phone, because the password, email code, and backup code were just checked.
 
 **Email codes.** Each code works once, for one account and one purpose. The server deletes it when it is used, replaced, or a few minutes old. Do not replace codes with emailed links.
 
-**Changes in the settings.** Changing the password, the email, or 2FA needs the current password and one code: an app code if 2FA is on, or an email code if it is off. A new email must be a Gmail address, and it replaces the old one only after the player enters a code sent to it. After a password or email change, the server signs out all other devices and sends a notice by email. It also sends a notice when 2FA is turned off or the app changes. Administrators cannot turn 2FA off.
+**Changes in the settings.** Changing the password, the email, or 2FA needs the current password and one code: an app code if 2FA is on, or an email code if it is off. A player who lost the phone can use the backup code and an email code instead of the app code. A new email must be a Gmail address, and it replaces the old one only after the player enters a code sent to it. After a password or email change, the server signs out all other devices and sends a notice by email. For an email change, the notice goes to the old email. It also sends a notice when 2FA is turned off or the app changes. Administrators cannot turn 2FA off.
 
-**Forgotten password.** A player needs an email code, and also an app code if 2FA is on. If 2FA is off, purchases and account changes are blocked for 7 days after the reset, but the player can still play. Nothing removes this block early, and another reset starts the 7 days again. Administrator passwords and 2FA are reset only on the server, never on the website.
+**Forgotten password.** A player needs an email code. If 2FA is on, the player also needs an app code, or the backup code if the phone is lost. If 2FA is off, purchases and account changes are blocked for 7 days after the reset, but the player can still play. Nothing removes this block early, and another reset starts the 7 days again. Administrator passwords and 2FA are reset only on the server, never on the website.
 
 **Wrong passwords and codes.** The device that failed must wait before it can try again. Do not lock the account, because a stranger could then lock a player out on purpose. After too many wrong passwords from unknown browsers, password sign-in stops for all unknown browsers until the password is reset. Browsers where the user has signed in before still work.
 
@@ -90,11 +90,30 @@ The server refuses invalid actions. Limits cover requests, messages, connections
 - **Audits are deleted after 90 days,** unless they are evidence for an active ban.
 - **No log contains** passwords, session tokens, or email, app, or backup codes.
 
-Known limit: logs stay on the same laptop as the website, and the project team can read the database directly.
+### Direct access to the database
+
+Nobody changes data directly in the database, not even Basel or Noor. When the team changes data, the change goes through the API. Changes to the tables go through a migration. The only exception is resetting an administrator's password or 2FA: a command on the server does it, never a hand-written query. The server's own automatic tasks, such as deleting old audits, are not affected. Set up these accounts in the PR that adds MySQL.
+
+- **The website** has its own MySQL account, with only the permissions it needs.
+- **Basel and Noor** use a read-only account, so MySQL refuses every write. It cannot read password hashes, session hashes, codes, 2FA secrets, or match audits.
+- **Migrations** run with a separate account that is used for nothing else.
+
+When we need to read or change data, and neither the read-only account nor the API can do it, add an API endpoint. It must follow every other rule in this file, such as the locked match audit.
+
+1. Build the endpoint in a normal PR. Only administrators can use it, and the server records each use.
+2. Add unit and integration tests, including one that shows that a player is refused.
+3. Both Basel and Noor must accept the PR. The one who did not open it approves it on GitHub, and then Basel merges it.
+4. If the endpoint is no longer needed, delete it in another PR.
+
+Never put a real name or email in the code or the PR, because the repository is public. Use the ID of the account.
+
+Giving Gems on the website needs one administrator, and the server records each gift.
+
+Known limit: logs stay on the same laptop as the website. The person who controls the laptop can still get full access to the database.
 
 ## Boundaries to keep
 
-The server checks permissions, actions, stored prices, ownership, balances, match results, and rewards. It sends each player only the information that player may see. The Coup game logic confirms results, and the Coup reward service applies the agreed Gold amounts once per player per match. Use transactions and unique operation records to prevent partial updates, repeated effects, and double spending.
+The server checks permissions, actions, stored prices, ownership, balances, match results, and rewards. It sends each player only the information that player may see. The Coup game logic confirms results, and the reward code applies the agreed Gold amounts once per player per match. Use transactions and unique operation records to prevent partial updates, repeated effects, and double spending.
 
 Players choose an action by clicking or tapping another player, the shared coins, or the deck. Animations show who acted, who was affected, and the result. The frontend shows clear turn information, available actions, loading and waiting states, validation feedback, and connection problems. Disabled buttons help the user, but the server enforces the rules.
 

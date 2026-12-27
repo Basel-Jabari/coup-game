@@ -1,6 +1,6 @@
 ---
 name: coup-ai-review
-description: Ask the other AI tool (Codex or Claude) for an independent, read-only review of the current Coup changes. Use before committing frontend work or for a second view on a large change.
+description: Ask a model that did not write the change for an independent, read-only review of a Coup PR. Use for every PR, before the user reviews it.
 ---
 
-Read the [AI review guide](../../../docs/ai/ai-review.md) and run its review command. Resolve links from this file's folder.
+Read the [AI review guide](../../../docs/ai/ai-review.md) and follow it. Resolve links from this file's folder.

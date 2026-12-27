@@ -36,5 +36,5 @@ When an account or match flow is added, follow [project context](../docs/project
 
 - Run `npm test` and `npm run build` from the repository root.
 - Check visible changes in a browser at 1440 x 922, 1366 x 768, and 1920 x 1080, with no horizontal scroll or console errors.
-- Ask for an independent review before committing, as the [AI review guide](../docs/ai/ai-review.md) explains.
+- Ask for an independent review before the user reviews the PR, as the [AI review guide](../docs/ai/ai-review.md) explains.
 - Save updated screenshots under `docs/previews/`.

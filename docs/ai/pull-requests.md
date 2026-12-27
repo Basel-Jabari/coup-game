@@ -2,22 +2,22 @@
 
 Follow the [repository rules](../../AGENTS.md) and use the [PR template](../../.github/pull_request_template.md).
 
-Before starting a branch, follow the [branch naming rules](../../AGENTS.md#branch-names).
+Before starting a branch, follow the [branch naming rules](../../AGENTS.md#branch-names). Follow the [commit rules](../../AGENTS.md#commits), and keep [private information](../../AGENTS.md#private-information) out of the PR.
 
 ## Prepare or update a PR
 
 1. Read the final diff and its purpose. Keep unrelated work out of the PR.
 2. Check existing titles across open, merged, and closed PRs. Use the next order number in `[N] Clear name` for a new PR, and keep the number when updating one. Do not restart the count for each stack.
-3. Write a short title that names the result, such as `[1] Set up folders and repository rules`.
-4. Explain why the change is needed and what it does now. Give enough detail for someone who has not read the chat. Add an example, screenshot, or link when it helps.
-5. List checks and confirmed results, including the independent review verdict and what it changed. State what was not checked and why. Do not describe planned checks as passed.
+3. Write a short, specific title that names the result, such as `[1] Set up folders and repository rules`.
+4. Explain why the change is needed and what it does now. Keep it short, but clear for someone who has not read the chat. Add an example, screenshot, or link when it helps.
+5. List checks and confirmed results, one line for each. For a review, give only who reviewed it, the final result, and what is still open. State what was not checked and why. Do not describe planned checks as passed.
 6. Link updated docs, or explain why none needed changing. Include known limits and related PRs when relevant. Keep the description about the final result and remove old claims.
-7. Use B1-B2 English in the title and body. Choose common words, use short sentences, and explain needed technical terms.
+7. Use simple English, B2 at most, in the title and body. Choose common words, use short sentences, and explain needed technical terms.
 8. After creating or editing the PR, confirm its title, body, base branch, and check results.
 
 ## Keep a stack clear
 
-Name the earlier PR, select the right base branch, and explain the merge order. Use squash merging. After the earlier PR is squash-merged, rebase only the remaining work onto its new base and update the PR target before merging.
+Use stacked PRs only when the user asks for them. Name the earlier PR, select the right base branch, and explain the merge order. Use squash merging. After the earlier PR is squash-merged, rebase only the remaining work onto its new base and update the PR target before merging.
 
 GitHub is set to delete merged remote branches automatically. After a merge, check the base of any open PR that depended on that branch. If a rebase changes published commits, use a push with an explicit force-with-lease check so another person's newer work is not overwritten.
 

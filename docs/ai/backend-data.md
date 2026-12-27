@@ -4,16 +4,50 @@ Use this guide when adding or changing a query, transaction, table, index, or mi
 
 ## Place models and queries
 
-- Keep feature table mappings in that feature's `models.py` and queries in `repository.py`. Keep shared engine/session setup in `backend/app/db/`.
-- Keep request/response schemas in `schemas.py`. Return only the fields the caller is allowed to see, rather than sending database objects directly.
-- Reuse the existing database setup. Do not add a second engine, global request session, or another repository's private database helpers.
+- Keep tables in `backend/src/libcoup/models/tables.py` and queries in the domain function that needs them. Keep the shared database setup in `backend/src/libutil/database.py`.
+- Keep request and response models in `backend/src/libcoup/models/<topic>.py`. Return only the fields the caller is allowed to see, rather than sending database objects directly.
+- Reuse the existing database setup. Do not add a second engine or a global request session.
 - Bind query values as parameters. Choose dynamic column or sort names from a fixed list in code. Batch related reads instead of making one query for every row.
 - Add constraints and indexes that support the actual access pattern. Use unique constraints for actions that must only happen once.
 
+## Write SQL in one style
+
+Black does not change text inside quotes, so it cannot check SQL. The writer and the reviewer check this style. The example uses SQLAlchemy; keep the same layout if the project chooses another library.
+
+```python
+rows = db.execute(
+    text('''
+        SELECT
+            p.player_id,
+            p.username,
+            COUNT(mp.match_id) AS win_count
+        FROM players p
+        JOIN match_players mp USING (player_id)
+        WHERE p.is_active = 1
+            AND mp.final_place = 1
+        GROUP BY p.player_id, p.username
+        HAVING COUNT(mp.match_id) >= :min_wins
+        ORDER BY win_count DESC
+        LIMIT :limit
+    '''),
+    {'min_wins': min_wins, 'limit': limit},
+)
+```
+
+- **Quotes:** use `'''` for a query with more than one line. Start the SQL on the next line, 4 spaces deeper than the line that opens the quotes. Put the closing quotes on their own line. A short query can stay on one line in single quotes. Use double quotes only when the SQL itself contains single quotes.
+- **Keywords:** write SQL words in capital letters, including `AS` and `IN`. Write table and column names in `snake_case`. Do not end a query with a semicolon.
+- **Lines:** start each main part, such as `SELECT`, `FROM`, `JOIN`, `WHERE`, `GROUP BY`, `ORDER BY`, and `LIMIT`, on a new line. With three or more columns, put each one on its own line, with the comma at the end.
+- **Conditions:** put each `AND` or `OR` at the start of a new line, 4 spaces deeper than `WHERE`.
+- **Joins:** write `JOIN`, not `INNER JOIN`, with its condition on the same line. Use `USING (player_id)` when both columns have the same name, and `ON` when they do not.
+- **Short names:** give a table a short name without `AS`, such as `players p`. Use `AS` to rename a column.
+- **Values:** use named parameters, such as `:player_id`. Never put a value into SQL with an f-string, `%`, or `.format()`, because this allows SQL injection. For a list, use `IN :player_ids` with `bindparam('player_ids', expanding=True)`.
+- **Names to avoid:** MySQL reserves words such as `match` and `rank`. Use names such as `matches` and `final_place`.
+- **Queries in loops:** do not run one query for each row. Read all the rows with one query.
+
 ## Keep writes complete
 
-1. Find the service that owns the full business action. Give it one clear commit/rollback boundary through the shared database setup.
-2. Pass the same session to the needed repositories. Repositories do not commit or open a second hidden transaction.
+1. Find the domain function that owns the full action. The shared database setup opens one transaction for it, and saves everything or nothing.
+2. Pass the same session to every function that takes part. They do not commit or open a second hidden transaction. The [backend rules](../../backend/AGENTS.md#data-and-tests) explain when to save. They also list the only two exceptions: counting password and code tries, and records of refused requests.
 3. Check how another request could change the same data. Use the chosen database's locking, version, or uniqueness support where needed. Keep authorization and business checks valid at the time of the write.
 4. For repeated Coup actions, rewards, or virtual-currency purchases, use a stable operation ID and an enforced uniqueness rule. A retry must not apply the same operation twice. The prototype uses test Gems; real-money purchases and payment processing are outside the [agreed scope](../project-context.md).
 5. Keep slow external calls outside held database locks where possible. If a workflow spans an external service and the database, explain how it recovers from a failed step before implementing it.
@@ -24,6 +58,7 @@ Use this guide when adding or changing a query, transaction, table, index, or mi
 - Include the model change, migration, fixtures, and affected code in the same PR. Add a new migration rather than editing one that was already applied.
 - Check the previous schema, existing data, null/default values, and the order of changes. Give the rollback path, or explain why a data change cannot be safely reversed.
 - Test an upgrade on an isolated database. Test rollback when it is supported. Do not apply a migration to a real shared environment as part of a local check.
+- Never change real data by hand. Follow the rules for [direct access to the database](../project-context.md#direct-access-to-the-database).
 
 ## Verify the result
 
