@@ -40,7 +40,7 @@ A request goes through these parts in order: view, domain function, database, re
 - **Views** take a request model, call one domain function, and return its response model. They have no queries, business rules, or permission checks.
 - **Domain functions** do the work: permissions, ownership, business rules, and database queries. Write each action as one function with a clear name, such as `register_player`. They return a response model, never a database row. Sign-in functions also return the new session token. The view puts it only in the Secure, HttpOnly, SameSite cookie, never in the JSON.
 - **Request and response models** describe what enters and leaves the API. Keep them separate from the tables, so a private field, such as a password hash, never reaches a response.
-- **Game code** knows only the Coup rules. Pass it the state and the player's action. Tests may control the time and the card order, but the real game always shuffles with `secrets.randbelow`.
+- **Game code** knows only the Coup rules. Pass it the state and the player's action. Tests may control the time and the card order, but the real game always shuffles with the Fisher–Yates method and `secrets.randbelow`.
 - **External clients** handle the requests, timeouts, and errors of one outside service. Business rules stay in `domain/`.
 
 Imports go in one direction. `app/` may use every other folder. `libcoup/` may use `libutil/` and `libexternal/`, but never `app/`. `libcoup/game/` uses only the Python standard library. `libutil/` and `libexternal/` never use `app/` or `libcoup/`. If two topics need each other, call the other topic's domain function instead of changing its tables.
