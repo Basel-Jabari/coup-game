@@ -77,8 +77,8 @@ Anyone on the internet can read this repository. Do not put these in a commit, a
 
 - Use the title format `[N] Clear name`. `N` is the next order number after the highest existing title prefix, across open, merged, and closed PRs. Keep a PR's number when editing it. Do not restart numbering for a new stack.
 - Make the title specific. Name the exact screen, feature, or chapter, such as `the latest Chapters 1 and 2` instead of `the final chapters`.
-- Write every title and description in B1-B2 English. Use common words, short sentences, and active voice. Explain technical terms when they are needed. Keep exact code names and file paths where they help the reader.
-- Explain why the change is needed, what it changes, how it was checked, and which docs were updated. Include known limits and related PRs when relevant. Give enough detail for someone who has not read the chat.
+- Write every title and description in simple English, B2 at most. Use common words, short sentences, and active voice. Explain technical terms when they are needed. Keep exact code names and file paths where they help the reader.
+- Explain why the change is needed, what it changes, how it was checked, and which docs were updated. Include known limits and related PRs when relevant. Keep it short: write only what a programmer needs to understand the change. Do not tell the story of each review round.
 - Keep the description accurate for the final change. Remove old claims, chat history, and plans that were dropped. Never claim a check passed unless its result was confirmed.
 - Start from [.github/pull_request_template.md](.github/pull_request_template.md). Use only the sections that help explain the change; always include checks and the docs decision.
 - Use stacked PRs only when the user asks for them. Then name the earlier PR, select the correct base branch, and explain the merge order. After an earlier PR is squash-merged, rebase the remaining work onto its new base and update the PR target before merging.

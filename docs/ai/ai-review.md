@@ -14,7 +14,7 @@ The user may also bring findings from their own ChatGPT review. Check them the s
 1. Write a short notes file inside the repository, for example under the ignored `.review/` folder. Include the user's requirements and the design values you checked. For visible changes, add local Figma references and browser screenshots.
 2. Run `node scripts/ai-review.mjs --reviewer codex --notes <notes-file>` (or `--reviewer claude`). The default base is `origin/main`; use `--base <branch>` for a stacked PR. Use `--dry-run` to see the command without sending a request.
 3. Read the findings and check each one yourself. Fix the valid ones and run the checks again. Ask for another review only when the fixes need one.
-4. Write the result in the PR's Checks section: the verdict, what changed because of it, and what the reviewer could not check. Never invent a result when a review could not run.
+4. Write a short result in the PR's Checks section: who reviewed it, the final result, and what is still open or not checked. Never invent a result when a review could not run.
 
 ## Limits
 
