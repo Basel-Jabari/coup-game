@@ -15,12 +15,13 @@ The target stack is React, TypeScript, Vite, and Tailwind CSS for the interface,
 | Backend feature, HTTP endpoint, or room/game message | [Backend rules](backend/AGENTS.md) and [backend feature guide](docs/ai/backend-feature.md) |
 | Database query, transaction, or schema change | [Backend rules](backend/AGENTS.md) and [backend data guide](docs/ai/backend-data.md) |
 | Frontend screen, component, style, or UI test | [Frontend rules](frontend/AGENTS.md) |
+| Explain code to the user | [Guide for explaining code](docs/ai/explain-code.md) |
 | Independent review before a commit | [AI review guide](docs/ai/ai-review.md) |
 | Security document or shared security rule | [Security docs guide](docs/ai/security-docs.md) |
 | Create or update a PR, or maintain docs | [PR and docs guide](docs/ai/pull-requests.md) |
 | Understand the AI file setup | [Tool setup](docs/ai/tool-setup.md) |
 
-The matching skills are `coup-backend-feature`, `coup-backend-data`, `coup-frontend-feature`, `coup-ai-review`, `coup-security-docs`, and `coup-pull-request`. Their entry files are under `.agents/skills/` for Codex and `.claude/skills/` for Claude. Both point to the same guides above. Read the guide directly if the current tool cannot load skills.
+The matching skills are `coup-backend-feature`, `coup-backend-data`, `coup-frontend-feature`, `coup-explain-code`, `coup-ai-review`, `coup-security-docs`, and `coup-pull-request`. Their entry files are under `.agents/skills/` for Codex and `.claude/skills/` for Claude. Both point to the same guides above. Read the guide directly if the current tool cannot load skills.
 
 ## Project layout
 

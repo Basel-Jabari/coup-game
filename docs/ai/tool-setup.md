@@ -15,6 +15,7 @@ Open this repository's `coup-game` folder in the coding tool. In a plain ChatGPT
 | `coup-backend-feature` | Backend file placement, APIs, game actions, and tests. |
 | `coup-backend-data` | Queries, transactions, models, and migrations. |
 | `coup-frontend-feature` | Frontend file placement, design matching, and frontend checks. |
+| `coup-explain-code` | A simple explanation of the code for the user, with its syntax. |
 | `coup-ai-review` | A read-only review by the other AI tool. |
 | `coup-security-docs` | Security documents, their PDFs and references, and shared security rules. |
 | `coup-pull-request` | Numbered PR titles, clear descriptions, checks, and docs. |
