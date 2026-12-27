@@ -66,14 +66,14 @@ A match audit records every event with the current cards, including hidden ones.
 
 ## Data and tests
 
-Give each request or live message one database transaction. It saves everything, or nothing if an error happens. Domain functions receive the database session and never commit by themselves.
+Give each request or live message one database transaction. It saves everything, or nothing if an error happens. Domain functions receive the database session and never commit by themselves. The only exceptions are the last two rules below. They use one shared helper that saves in a separate transaction.
 
 - **HTTP:** save before the response is sent, so a player never sees "done" for something that was not saved. In FastAPI, this needs `Depends(..., scope="function")`.
 - **WebSocket:** open a new session for each message, not one for the whole connection.
 - **After saving:** send emails and live updates, and change the live match state, only when the save succeeded.
 - **Actions in one match:** handle them one at a time, from checking the rules until the new state is saved. Otherwise two quick moves could both pass the same check.
-- **Password and code tries:** count each try and save the count before checking it. Otherwise many guesses sent at once could all pass the limit.
-- **Refused requests:** their records, such as a failed sign-in, must stay saved after the error. After the main transaction is undone, save them in a separate one. Use one shared helper for this.
+- **Password and code tries:** check the limit and add the try in one atomic step, and save it before checking the password or code. Then many guesses sent at once cannot all pass the limit, and the count stays saved when the sign-in fails.
+- **Refused requests:** their records, such as a failed sign-in, must stay saved after the error. Save them after the main transaction is undone.
 
 Schema changes need a matching migration once the database layer is introduced. Use parameterized queries and batch related reads.
 

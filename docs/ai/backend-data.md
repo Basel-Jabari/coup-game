@@ -13,7 +13,7 @@ Use this guide when adding or changing a query, transaction, table, index, or mi
 ## Keep writes complete
 
 1. Find the domain function that owns the full action. The shared database setup opens one transaction for it, and saves everything or nothing.
-2. Pass the same session to every function that takes part. They do not commit or open a second hidden transaction. The [backend rules](../../backend/AGENTS.md#data-and-tests) explain when to save, and what must stay saved after a refused request.
+2. Pass the same session to every function that takes part. They do not commit or open a second hidden transaction. The [backend rules](../../backend/AGENTS.md#data-and-tests) explain when to save. They also list the only two exceptions: counting password and code tries, and records of refused requests.
 3. Check how another request could change the same data. Use the chosen database's locking, version, or uniqueness support where needed. Keep authorization and business checks valid at the time of the write.
 4. For repeated Coup actions, rewards, or virtual-currency purchases, use a stable operation ID and an enforced uniqueness rule. A retry must not apply the same operation twice. The prototype uses test Gems; real-money purchases and payment processing are outside the [agreed scope](../project-context.md).
 5. Keep slow external calls outside held database locks where possible. If a workflow spans an external service and the database, explain how it recovers from a failed step before implementing it.
