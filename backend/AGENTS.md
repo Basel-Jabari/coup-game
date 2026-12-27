@@ -93,7 +93,7 @@ Give each request or live message one database transaction. It saves everything,
 - **HTTP:** save before the response is sent, so a player never sees "done" for something that was not saved. If a FastAPI dependency with `yield` saves the data, it needs `Depends(..., scope="function")`.
 - **WebSocket:** open a new session for each message, not one for the whole connection.
 - **After saving:** send emails and live updates, and change the live match state, only when the save succeeded.
-- **Actions in one match:** handle them one at a time, from checking the rules until the new state is saved and the live match state is updated. This includes timers, disconnections, and cancelled matches. Otherwise two quick moves could both pass the same check. If the live state cannot be updated after the save, accept no more moves and end the match as a server failure, unless its final result is already saved.
+- **Actions in one match:** handle them one at a time, from checking the rules until the new state is saved and the live match state is updated. This includes timers, disconnections, and cancelled matches. Otherwise two quick moves could both pass the same check. If the live state cannot be updated after the save, accept no more moves and close the match. If its final result is already saved, keep that result. If not, end the match as a server failure.
 - **Password and code tries:** check the limit and add the try in one atomic step, and save it before checking the password or code. Then many guesses sent at once cannot all pass the limit, and the count stays saved when the sign-in fails.
 - **Refused requests:** their records, such as a failed sign-in, must stay saved after the error. Save them after the main transaction is undone.
 
