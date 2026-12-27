@@ -64,6 +64,28 @@ Store passwords only as Argon2id hashes. Protect requests that change data again
 
 A match audit records every event with the current cards, including hidden ones. Keep it locked until the match ends, even for administrators, and record each time one is opened. Keep hidden cards out of the match history and the technical log. Record successful and failed sign-ins, but never passwords, session tokens, or email, app, or backup codes. The fields, limits, and match-ending rules are in [project context](../docs/project-context.md).
 
+## Code style
+
+Black formats all Python code, so every file looks the same. Add these settings to `backend/pyproject.toml` together with the first backend code, and pin one Black version:
+
+```toml
+[tool.black]
+line-length = 120
+target-version = ["py313"]
+skip-string-normalization = true
+skip-magic-trailing-comma = true
+```
+
+- Run `black .` in `backend/` before each commit. Do not reformat code that the task does not touch.
+- The PR that adds the backend checks to CI must run `black --check .` in `backend/`, with the same Black version. Put it in the `Validate repository` job. GitHub requires this job before a merge, so code with the wrong format cannot pass.
+- Black does not check the rules below, so the writer and the reviewer check them:
+  - Use single quotes for strings, and `"""` for docstrings.
+  - Write modern types, such as `list[str]` and `str | None`, for every argument and return value.
+  - Put imports at the top of the file, in three groups: standard library, installed packages, and our own code.
+  - Name functions and columns in `snake_case`, classes in `PascalCase`, and constants in `UPPER_CASE`. Start a function name with a verb, such as `get_player`.
+  - Use keyword arguments when a call has several values.
+- Write SQL in the [shared SQL style](../docs/ai/backend-data.md#write-sql-in-one-style).
+
 ## Data and tests
 
 Give each request or live message one database transaction. It saves everything, or nothing if an error happens. Domain functions receive the database session and never commit by themselves. The only exceptions are the last two rules below. They use one shared helper that saves in a separate transaction.
