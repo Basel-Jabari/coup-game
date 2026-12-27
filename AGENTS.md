@@ -14,7 +14,7 @@ Basel plans the work and makes every final decision. The AI tools help with plan
 
 1. **Discuss first.** When the user brings a task or a prompt, give an honest opinion before starting: what is good, what is not, and what you would do instead. For backend work, include the list of files and what each one does. Start only when the user says go.
 2. **One small PR at a time.** Each PR does one thing that the user can review in one sitting. Start the next PR after the last one is merged and the user says go. If a task is too large, suggest how to split it.
-3. **Review in this order.** A model that did not write the change reviews it, and the [security reviewer](docs/ai/security-review.md) checks every backend PR and any change to accounts, sessions, game actions, balances, logs, or data shown to players. Then the user can ask ChatGPT for a review. Check each finding before changing anything.
+3. **Review in this order.** A model that did not write the change reviews it: Codex (ChatGPT) reviews Claude's work, and Claude reviews Codex's work. The tool that wrote the change asks for this review itself. The [security reviewer](docs/ai/security-review.md) checks every backend PR and any change to accounts, sessions, game actions, balances, logs, or data shown to players. Check each finding before changing anything.
 4. **Explain backend code.** Follow the [guide for explaining code](docs/ai/explain-code.md). Basel must understand the logic and the syntax before merging.
 5. **The user merges.** Never merge a PR or approve it for the user.
 

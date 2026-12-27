@@ -5,9 +5,9 @@ Every PR needs a read-only review by a model that did not write it, before the u
 Choose the way that works where you are:
 
 - **On the user's PC:** use the script below. Codex reviews Claude's work, and Claude reviews Codex's work. The user allows both tools to run with the accounts already signed in.
-- **In a cloud session, where the other tool is not installed:** ask a different model of the same tool, in a new context, to review without editing files. In the PR, say which model reviewed it.
+- **In a cloud session:** if you can reach the user's PC, run the script there in a temporary copy of the branch, and leave the user's own folder alone. If you cannot, ask a different model of the same tool, in a new context, to review without editing files. In the PR, say which model reviewed it.
 
-The user may also ask ChatGPT to review the open PR and bring its findings. Check them the same way.
+The user may also bring findings from their own ChatGPT review. Check them the same way.
 
 ## Steps for the script
 
@@ -23,6 +23,6 @@ The user may also ask ChatGPT to review the open PR and bring its findings. Chec
 - Claude runs in safe and restricted mode with only Read, Glob, and Grep. Hooks, custom settings, MCP servers, and shell tools are off.
 - The reviewer reads code and images only. It does not use a browser, so the implementing tool still checks the real page and runs the tests.
 - A review uses the account's model and usage limits. If sign-in or a usage limit stops it, report that and keep the work ready for review. It does not replace the user's own review.
-- If a command is not on `PATH`, set `CODEX_BIN` or `CLAUDE_BIN` to its full path.
+- If a command is not on `PATH`, set `CODEX_BIN` or `CLAUDE_BIN` to its full path. The Codex desktop app keeps its own copy of `codex`, which works here.
 
 References: [Codex non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode), [Claude Code programmatic usage](https://code.claude.com/docs/en/headless).
