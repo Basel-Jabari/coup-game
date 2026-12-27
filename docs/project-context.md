@@ -51,7 +51,7 @@ Docker runs the application and MySQL on the team's laptop. Public demonstration
 
 **Email codes.** Each code works once, for one account and one purpose. The server deletes it when it is used, replaced, or a few minutes old. Do not replace codes with emailed links.
 
-**Changes in the settings.** Changing the password, the email, or 2FA needs the current password and one code: an app code if 2FA is on, or an email code if it is off. A new email must be a Gmail address, and it replaces the old one only after the player enters a code sent to it. After a password or email change, the server signs out all other devices and sends a notice by email. It also sends a notice when 2FA is turned off or the app changes. Administrators cannot turn 2FA off.
+**Changes in the settings.** Changing the password, the email, or 2FA needs the current password and one code: an app code if 2FA is on, or an email code if it is off. A player who lost the phone can use the backup code and an email code instead of the app code. A new email must be a Gmail address, and it replaces the old one only after the player enters a code sent to it. After a password or email change, the server signs out all other devices and sends a notice by email. For an email change, the notice goes to the old email. It also sends a notice when 2FA is turned off or the app changes. Administrators cannot turn 2FA off.
 
 **Forgotten password.** A player needs an email code. If 2FA is on, the player also needs an app code, or the backup code if the phone is lost. If 2FA is off, purchases and account changes are blocked for 7 days after the reset, but the player can still play. Nothing removes this block early, and another reset starts the 7 days again. Administrator passwords and 2FA are reset only on the server, never on the website.
 
@@ -98,7 +98,7 @@ Nobody changes data directly in the database, not even Basel or Noor. Every chan
 - **Basel and Noor** use a read-only account, so MySQL refuses every write. It cannot read password hashes, session hashes, codes, 2FA secrets, or match audits.
 - **Migrations** run with a separate account that is used for nothing else.
 
-When we need to read or change data and the API cannot do it yet, add an API endpoint for it:
+When we need to read or change data, and neither the read-only account nor the API can do it, add an API endpoint. It must follow every other rule in this file, such as the locked match audit.
 
 1. Build the endpoint in a normal PR. Only administrators can use it, and the server records each use.
 2. Add unit and integration tests, including one that shows that a player is refused.
