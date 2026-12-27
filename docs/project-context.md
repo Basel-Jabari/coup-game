@@ -4,20 +4,23 @@
 
 Project title: **Design and Security Evaluation of a Multiplayer Coup Platform**.
 
-This note follows the user's decisions up to 27 December 2026. The sources are outside this repository. Paths are relative to the `coup-game` folder:
+This note follows the latest versions of Chapters One and Two and the user's later decisions, up to 27 December 2026. The files are outside this repository. Paths are relative to the `coup-game` folder:
 
-- `../Ready/ChapterOne/`: Chapter One, version 2.0. It holds the current scope and security rules.
+- `../Ready/ChapterOne/`: Chapter One, version 2.0. It holds the scope and the security rules. Its `Feedback` folder holds the Chapter One feedback paper, version 1.7.
+- `../Ready/ChapterTwo/`: Chapter Two, version 2.5. It explains how our game differs from other Coup websites.
 - `../output/pdf/account-rules/Coup_Login_and_Account_Rules.pdf`: the exact account numbers, such as session times, code lifetimes, and waiting times.
-- `../Ready/ChapterTwo/`: Chapter Two, version 2.5. It explains how players choose actions on the screen.
-- `../Ready/Proposal/Proposal.tex`: the first proposal. Chapter One and later decisions replace it where they differ.
 
-Old drafts and temporary build files are not requirements. This note describes planned work; it does not mean the backend or these controls already exist. Add the exact account numbers to `integration/contracts/` with the backend work that uses them.
+If a newer version of a chapter exists, follow the newer one and update this note. Do not use the old university proposal or old drafts.
+
+This note describes planned work; it does not mean the backend or these controls already exist. Add the exact account numbers to `integration/contracts/` with the backend work that uses them.
 
 ## Purpose
 
-Build and evaluate a website dedicated to multiplayer Coup. The physical game requires players to meet in person, which inspired our browser prototype. Online versions of Coup already exist; creating the first online version is not our claim.
+Build and evaluate a website for multiplayer Coup, with private rooms, accounts, clear gameplay, and protection for hidden cards and virtual assets. In informal matches with friends, the order of actions was confusing, and players may try to cheat. Online versions of Coup already exist, so do not claim that this is the first one.
 
-The project covers Coup only. Do not add a shared platform for several games, support for future games, or a marketplace for outside developers.
+Two things make this project different from the five websites in Chapter Two: players earn Gold from their final rank and spend it on skins, and they choose actions by clicking or tapping players, coins, or the deck.
+
+The project covers Coup only. Do not add other games.
 
 ## Scope
 
@@ -97,14 +100,15 @@ Players choose an action by clicking or tapping another player, the shared coins
 
 ## Security design and evaluation
 
-An acceptable security level means passing the stated checks for the agreed threats and test environment. It is not a claim of protection against every attack.
-
-Use STRIDE in Chapter Three's existing threat model section. Mark trust boundaries on its data flow diagram and describe Coup's match states in the system design. Chapter Four explains implementation and security mechanisms. Chapter Five records the test setup, expected and actual outcomes, and Pass or Fail results. Keep details in those existing Palestine Polytechnic University (PPU) report sections rather than adding new deliverables.
+Chapter Three describes the requirements, match states, data flows, trust boundaries, and STRIDE threat model. Chapter Four covers the implementation, and Chapter Five the test results. Each test records the input, the expected and actual results, and Pass or Fail. Results apply only to our own setup.
 
 Examples of passing conditions:
 
-- Requests for another player's private view return zero forbidden card values.
-- Unauthorized actions cause zero protected changes.
+- No player receives a hidden card without permission.
+- Refused requests and invalid sessions or codes change no protected data.
+- SQL injection cannot read or change data, and displayed names cannot run scripts.
+- Shuffling keeps the correct cards and chooses positions securely.
+- Traffic limits work, and oversized messages are rejected.
 - Repeating the same accepted action or valid reward request causes exactly one effect.
 - Two purchases competing for funds sufficient for only one produce exactly one purchase, one stored-price deduction, and one inventory addition.
 - Expired or used email codes are rejected without changing email status or passwords. Required codes cannot be skipped, and administrators cannot turn 2FA off.
