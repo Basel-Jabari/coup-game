@@ -58,6 +58,7 @@ rows = db.execute(
 - Include the model change, migration, fixtures, and affected code in the same PR. Add a new migration rather than editing one that was already applied.
 - Check the previous schema, existing data, null/default values, and the order of changes. Give the rollback path, or explain why a data change cannot be safely reversed.
 - Test an upgrade on an isolated database. Test rollback when it is supported. Do not apply a migration to a real shared environment as part of a local check.
+- Never change real data by hand. Follow the rules for [direct access to the database](../project-context.md#direct-access-to-the-database).
 
 ## Verify the result
 

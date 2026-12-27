@@ -29,6 +29,7 @@ Compare the change with [project context](../project-context.md), the [backend r
 | Balances and purchases | Do prices come from the server? Can two requests at the same time spend the same Gold or Gems, or give one reward twice? |
 | Game rules | Does the server check the turn, the phase, and the player's status? Can two quick actions both pass the same check? Can an account be in two matches? Is the deck shuffled with the Fisher–Yates method and `secrets.randbelow`? |
 | Administrators | Is the match audit locked until the match ends? Can administrators play? Are Gem gifts, bans, cancelled matches, and opened audits recorded? Does a ban end all sessions and block sign-in, Gold, and a new account with the same inbox? |
+| Database access | Does the website's MySQL account have only the permissions it needs? Is the team's account read-only, without access to hashes, codes, 2FA secrets, or match audits? Did the other person approve each change by hand? |
 | Input | Are queries parameterized? Are length and type checked? Are names shown as plain text? |
 | Traffic | Are requests, messages, connections, and message size limited, counting valid and invalid ones the same? |
 | Browser and network | Are requests protected against CSRF? Does the WebSocket check the origin? Does the public website use only HTTPS and WSS? |

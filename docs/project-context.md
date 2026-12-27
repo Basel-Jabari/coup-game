@@ -90,7 +90,18 @@ The server refuses invalid actions. Limits cover requests, messages, connections
 - **Audits are deleted after 90 days,** unless they are evidence for an active ban.
 - **No log contains** passwords, session tokens, or email, app, or backup codes.
 
-Known limit: logs stay on the same laptop as the website, and the project team can read the database directly.
+### Direct access to the database
+
+These rules are for people who open the database outside the website and its API. Set them up in the PR that adds MySQL.
+
+- **The website** has its own MySQL account, with only the permissions it needs.
+- **Basel and Noor** use a read-only account. It cannot read password hashes, session hashes, codes, 2FA secrets, or match audits.
+- **A change by hand,** in any table, is written as a file in a PR. The other person must approve it. Then it runs once, with a separate account that is used only for approved changes and migrations. Basel does not use the GitHub bypass for these PRs.
+- **The file has no real user data,** because the repository is public. Use the ID of the account instead of a name or an email.
+
+Giving Gems on the website needs one administrator, and the server records each gift.
+
+Known limit: logs stay on the same laptop as the website. The person who controls the laptop can still get full access to the database.
 
 ## Boundaries to keep
 
