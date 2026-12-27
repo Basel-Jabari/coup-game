@@ -47,13 +47,13 @@ Docker runs the application and MySQL on the team's laptop. Public demonstration
 
 **Sign-in.** Users sign in with their email and password. With 2FA on, they also enter a code from the authenticator app. At sign-in, an email code is needed only together with a backup code.
 
-**Backup code.** A player who turns on 2FA gets one backup code for a lost phone. It replaces the app code once, only together with an email code, and the server then gives a new one. After signing in this way, the player must choose before playing or using the shop: turn 2FA off, connect a new app, or keep the old app by entering one app code.
+**Backup code.** A player who turns on 2FA gets one backup code for a lost phone. It replaces the app code once, only together with an email code, and the server then gives a new one. After signing in this way, the player must choose before playing or using the shop: turn 2FA off, connect a new app, or keep the old app by entering one app code. The first two need no code from the lost phone, because the password, email code, and backup code were just checked.
 
 **Email codes.** Each code works once, for one account and one purpose. The server deletes it when it is used, replaced, or a few minutes old. Do not replace codes with emailed links.
 
 **Changes in the settings.** Changing the password, the email, or 2FA needs the current password and one code: an app code if 2FA is on, or an email code if it is off. A new email must be a Gmail address, and it replaces the old one only after the player enters a code sent to it. After a password or email change, the server signs out all other devices and sends a notice by email. It also sends a notice when 2FA is turned off or the app changes. Administrators cannot turn 2FA off.
 
-**Forgotten password.** A player needs an email code, and also an app code if 2FA is on. If 2FA is off, purchases and account changes are blocked for 7 days after the reset, but the player can still play. Nothing removes this block early, and another reset starts the 7 days again. Administrator passwords and 2FA are reset only on the server, never on the website.
+**Forgotten password.** A player needs an email code. If 2FA is on, the player also needs an app code, or the backup code if the phone is lost. If 2FA is off, purchases and account changes are blocked for 7 days after the reset, but the player can still play. Nothing removes this block early, and another reset starts the 7 days again. Administrator passwords and 2FA are reset only on the server, never on the website.
 
 **Wrong passwords and codes.** The device that failed must wait before it can try again. Do not lock the account, because a stranger could then lock a player out on purpose. After too many wrong passwords from unknown browsers, password sign-in stops for all unknown browsers until the password is reset. Browsers where the user has signed in before still work.
 
