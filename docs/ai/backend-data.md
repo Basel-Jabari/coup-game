@@ -96,7 +96,10 @@ Two requests can send the same email code at the same time. Keep one row for eac
 ```python
 row = db.execute(
     text('''
-        SELECT code_hash, expires_at, new_email
+        SELECT
+            code_hash,
+            expires_at,
+            new_email
         FROM email_codes
         WHERE player_id = :player_id
             AND purpose = :purpose
