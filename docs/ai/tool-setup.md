@@ -25,6 +25,10 @@ Codex entry files are under `.agents/skills/<name>/SKILL.md`. Claude Code entry 
 
 Edit procedures in `docs/ai/`. If a skill name or description changes, update both entry files. Keep the shared rules in `AGENTS.md`, with folder rules in `backend/AGENTS.md` and `frontend/AGENTS.md`. Reopen the repository session if a newly added skill does not appear. The current session's skill list may still reflect the files available when it started.
 
+### Skills from other projects
+
+Do not install a full skill collection. Read it first, then copy only what we need into our own guides. For example, the MySQL part of the [data guide](backend-data.md#avoid-common-mysql-mistakes) started from [ECC](https://github.com/affaan-m/ECC), also called Everything Claude Code. We did not install the rest: its FastAPI guide uses bcrypt and login tokens instead of Argon2id and server sessions, and its default setup adds scripts that run by themselves.
+
 ## Security reviewer
 
 An agent is a separate AI helper with its own instructions and a limited set of tools. This project has one: `security-reviewer`, in `.claude/agents/security-reviewer.md`. It can read and search files, but it cannot edit them or run commands. Claude Code uses it directly. Other tools follow the same [security review guide](security-review.md) in a new session.
