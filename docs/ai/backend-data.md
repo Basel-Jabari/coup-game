@@ -91,7 +91,7 @@ Take the price from the database, not from the request. Save the purchase and th
 
 ### Use each code once
 
-Two requests can send the same email code at the same time. Keep one row for each account and purpose, with a unique key on both columns. A new code replaces the old one in that row, so an old code never works again. Then lock the row, check it, and delete it, in the same transaction as the change it allows:
+Two requests can send the same email code at the same time. Keep one row for each account and purpose, with a unique key on both columns. A new code replaces the old one in that row, so the old code stops working. Then lock the row, check it, and delete it, in the same transaction as the change it allows:
 
 ```python
 row = db.execute(
