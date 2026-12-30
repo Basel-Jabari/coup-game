@@ -42,7 +42,7 @@ rows = db.execute(
 - **Short names:** give a table a short name without `AS`, such as `players p`. Use `AS` to rename a column.
 - **Values:** use named parameters, such as `:player_id`. Never put a value into SQL with an f-string, `%`, or `.format()`, because this allows SQL injection. For a list, use `IN :player_ids` with `bindparam('player_ids', expanding=True)`.
 - **Names to avoid:** MySQL reserves words such as `match` and `rank`. Use names such as `matches` and `final_place`.
-- **Queries in loops:** do not run one query for each row. Read all the rows with one query.
+- **Queries in loops:** do not run one query for each row. Read all the rows with one query. The only exception is [locking a few rows in order](#lock-rows-safely).
 
 ## Keep writes complete
 
@@ -85,30 +85,39 @@ if result.rowcount != 1:
 Take the price from the database, not from the request. Save the purchase and the record of the balance change in the same transaction.
 
 - **Read first, then change:** if the code must read a row before it decides, use `SELECT ... FOR UPDATE`. Other requests that want to change or lock that row wait until the transaction ends.
-- **Same order:** when an action locks several rows, lock them one after another in the same order everywhere, such as from the smallest `player_id`. Otherwise two requests can wait for each other. This is a deadlock.
+- **Same order:** when an action locks several rows, lock them one after another in the same order everywhere, such as from the smallest `player_id`. Otherwise two requests can wait for each other. This is a deadlock. Locking a few rows this way is the only exception to the rule about queries in loops.
 - **Few rows:** find the rows to lock by their primary key or another unique key when possible. Without a suitable index, MySQL can lock every row in the table. A range, such as `player_id > 10`, can also stop other requests from adding rows.
 - **Skipping rows:** never use `SKIP LOCKED` for balances or purchases, because it hides the rows that another request is using.
 
 ### Use each code once
 
-Two requests can send the same email code at the same time. Delete the code in the same transaction as the change it allows, and check everything in that one step:
+Two requests can send the same email code at the same time. Keep one row for each account and purpose, with a unique key on both columns. A new code replaces the old one in that row, so an old code never works again. Then lock the row, check it, and delete it, in the same transaction as the change it allows:
 
 ```python
-result = db.execute(
+row = db.execute(
     text('''
-        DELETE FROM email_codes
+        SELECT code_hash, expires_at, new_email
+        FROM email_codes
         WHERE player_id = :player_id
             AND purpose = :purpose
-            AND code_hash = :code_hash
-            AND expires_at > :now
+        FOR UPDATE
     '''),
-    {'player_id': player_id, 'purpose': purpose, 'code_hash': code_hash, 'now': now},
-)
-if result.rowcount != 1:
+    {'player_id': player_id, 'purpose': purpose},
+).one_or_none()
+
+now = get_utc_now()  # Read the time after the lock, because waiting for it can take a while.
+if row is None or row.expires_at <= now or not hmac.compare_digest(row.code_hash, code_hash):
     raise InvalidCodeError
+
+db.execute(
+    text('DELETE FROM email_codes WHERE player_id = :player_id AND purpose = :purpose'),
+    {'player_id': player_id, 'purpose': purpose},
+)
 ```
 
-Only one request deletes the row, so only one succeeds. If the change fails, the rollback brings the code back. Do the same for a backup code: replace the old hash with the new one only if the old hash still matches.
+- **Two requests:** the second one waits for the lock. Then it finds no row, so it fails. If the change fails, the rollback brings the code back.
+- **New email address:** save the address with its code, as `new_email` in the example. Change the account to that saved address, never to one from the request. Otherwise a player could confirm an address that never received the code.
+- **Backup code:** lock its row and check it in the same way, then replace the old hash with the new one.
 
 ### Try again after a lock problem
 
