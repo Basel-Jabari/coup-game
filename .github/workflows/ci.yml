@@ -8,30 +8,37 @@ on:
 permissions:
   contents: read
 
+# A new push to a PR cancels the older check of the same PR. A check that someone starts again never cancels another one.
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.run_attempt == 1 && github.ref || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   validate:
     name: Validate repository
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # Use a fixed version, because "latest" can change without a commit.
+    runs-on: ubuntu-26.04
+    # These limits start when GitHub gives the job a machine. They do not count the time in the queue.
+    timeout-minutes: 5
     steps:
       - name: Check out the repository
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           fetch-depth: 2
+          persist-credentials: false
       - name: Check patch formatting
         run: git diff --check HEAD^ HEAD
       - name: Set up Node.js
-        if: hashFiles('package-lock.json') != ''
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24'
           cache: npm
       - name: Install dependencies
-        if: hashFiles('package-lock.json') != ''
+        timeout-minutes: 3
         run: npm ci --no-fund
       - name: Run tests
-        if: hashFiles('package-lock.json') != ''
+        timeout-minutes: 2
         run: npm test
       - name: Build the frontend
-        if: hashFiles('package-lock.json') != ''
+        timeout-minutes: 2
         run: npm run build
